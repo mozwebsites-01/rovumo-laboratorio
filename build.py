@@ -322,6 +322,20 @@ def build():
     </div>
   </section>
 
+  <section class="block soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">{t("A nossa equipa","Our team")}</span><h2>{t("Pessoas reais, no terreno e no laboratório","Real people, in the field and in the lab")}</h2></div>
+        <a href="galeria.html" class="btn">{t("Ver galeria","View gallery")} {ARROW}</a>
+      </div>
+      <div class="team">
+        <figure class="big"><img src="{R}img/equipa/equipa-laboratorio.jpg" alt="" loading="lazy"><figcaption>{t("A equipa no laboratório da operação","The team at the operation laboratory")}</figcaption></figure>
+        <figure><img src="{R}img/equipa/reuniao-seguranca.jpg" alt="" loading="lazy"><figcaption>{t("Reunião de segurança antes do turno","Pre-shift safety meeting")}</figcaption></figure>
+        <figure><img src="{R}img/equipa/transporte.jpg" alt="" loading="lazy"><figcaption>{t("A caminho do local de trabalho","On the way to site")}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="block">
     <div class="wrap">
       <div class="center"><span class="label">{t("Porquê a Rovumo","Why Rovumo")}</span><h2>{t("A diferença entre prestar um serviço e prestá-lo a sério está connosco","The difference between providing a service and true service provision rests with us")}</h2></div>
@@ -354,6 +368,17 @@ def build():
           <li>{t("Registo","Registration")} <span>{t("2021 · Sociedade por Quotas (Lda.)","2021 · Private limited company (Lda.)")}</span></li>
           <li>{t("Área de actuação","Region")} <span>{t("África Austral e Oriental","Southern and East Africa")}</span></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <div class="wrap">
+      <div class="center"><span class="label">{t("Equipa e comunidade","Team and community")}</span><h2>{t("Investimos nas pessoas de Tete","We invest in the people of Tete")}</h2><p>{t("Formamos e desenvolvemos talento local, dentro e fora do laboratório.","We train and develop local talent, inside and outside the laboratory.")}</p></div>
+      <div class="team">
+        <figure class="big"><img src="{R}img/equipa/graduacao.jpg" alt="" loading="lazy"><figcaption>{t("Cerimónia de graduação com a comunidade","Graduation ceremony with the community")}</figcaption></figure>
+        <figure><img src="{R}img/equipa/equipa-laboratorio.jpg" alt="" loading="lazy"><figcaption>{t("A equipa no laboratório","The laboratory team")}</figcaption></figure>
+        <figure><img src="{R}img/equipa/reuniao-seguranca.jpg" alt="" loading="lazy"><figcaption>{t("Segurança em primeiro lugar","Safety first")}</figcaption></figure>
       </div>
     </div>
   </section>
@@ -519,8 +544,10 @@ def build():
 
     # ---------------- GALERIA ----------------
     page("galeria.html")
-    C = {"Mina":t("Mina","Mine"),"Laboratório":t("Laboratório","Laboratory"),"Dados":t("Dados","Data"),"Outros":t("Outros","Other"),"Perfil":t("Perfil da empresa","Company profile")}
-    GAL = [("mina.jpg","Mina",t("Operação mineira","Mining operation")),("lab-analise.jpg","Laboratório",t("Análise laboratorial","Laboratory analysis")),("lab-ensaio.jpg","Laboratório",t("Preparação de amostras","Sample preparation")),
+    C = {"Equipa":t("Equipa","Team"),"Mina":t("Mina","Mine"),"Laboratório":t("Laboratório","Laboratory"),"Dados":t("Dados","Data"),"Outros":t("Outros","Other"),"Perfil":t("Perfil da empresa","Company profile")}
+    GAL = [("equipa/equipa-laboratorio.jpg","Equipa",t("A equipa no laboratório","The laboratory team")),("equipa/graduacao.jpg","Equipa",t("Cerimónia de graduação","Graduation ceremony")),
+           ("equipa/reuniao-seguranca.jpg","Equipa",t("Reunião de segurança","Safety meeting")),("equipa/transporte.jpg","Equipa",t("A caminho do local de trabalho","On the way to site")),
+           ("mina.jpg","Mina",t("Operação mineira","Mining operation")),("lab-analise.jpg","Laboratório",t("Análise laboratorial","Laboratory analysis")),("lab-ensaio.jpg","Laboratório",t("Preparação de amostras","Sample preparation")),
            ("amostragem.jpg","Mina",t("Amostragem no terreno","Field sampling")),("stockpile.jpg","Mina",t("Amostragem de stockpile","Stockpile sampling")),("preparacao.jpg","Laboratório",t("Preparação e ensaios","Preparation and testing")),
            ("lab-movel.jpg","Laboratório",t("Laboratório móvel","Mobile laboratory")),("dados.jpg","Dados",t("Avaliação técnica de dados","Technical data evaluation")),("logistica.jpg","Mina",t("Logística da mina ao porto","Pit-to-port logistics")),
            ("equipamentos.jpg","Laboratório",t("Equipamento de laboratório","Laboratory equipment")),("epi.jpg","Outros",t("Equipamento de protecção","Protective equipment")),("mecanica.jpg","Outros",t("Mecânica","Mechanical"))]
