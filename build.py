@@ -158,6 +158,7 @@ def PAGES():
     return [("index.html",t("Início","Home")),("sobre-nos.html",t("Sobre nós","About us")),("servicos.html",t("Serviços","Services")),
             ("laboratorio-movel.html",t("Laboratório móvel","Mobile laboratory")),("galeria.html",t("Galeria","Gallery")),("contacto.html",t("Contacto","Contact"))]
 
+import time; VER = int(time.time())
 CUR = ""  # ficheiro actual (para o seletor de idioma)
 
 def head(title, desc):
@@ -173,7 +174,7 @@ def head(title, desc):
 <link rel="icon" href="{R}img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{R}css/style.css">
+<link rel="stylesheet" href="{R}css/style.css?v={VER}">
 </head>
 <body>
 '''

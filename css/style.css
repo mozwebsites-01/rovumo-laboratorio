@@ -400,3 +400,8 @@ footer ul{gap:11px;font-size:.88rem;line-height:1.45}
 .strip figure:hover img{transform:scale(1.05)}
 .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;color:#fff;font-weight:600;font-size:.85rem;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 @media (max-width:900px){.strip,.strip.n3{grid-template-columns:1fr 1fr;gap:10px}.strip figcaption{font-size:.76rem;padding:28px 10px 8px}}
+/* fotos de serviço: grelha uniforme */
+.strip{grid-template-columns:repeat(4,1fr);gap:16px;max-width:1100px;margin:36px auto 0}
+.strip.n2{grid-template-columns:repeat(2,1fr);max-width:820px}
+.strip figure,.strip.n2 figure{aspect-ratio:1/1;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+@media (max-width:900px){.strip,.strip.n2,.strip.n3{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}}
