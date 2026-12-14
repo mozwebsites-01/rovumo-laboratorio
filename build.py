@@ -1,7 +1,7 @@
 """Gera o site Rovumo em português (raiz) e inglês (pasta en/).
 Uso: python3 build.py .
 Cada texto está escrito como t("português", "english")."""
-import sys, os
+import sys, os, re
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 TEL1 = "+258 84 381 4533"; TEL1H = "tel:+258843814533"
@@ -18,7 +18,7 @@ def MORADA(): return t("EN7, Bairro Mutundo, Cidade de Tete, Moçambique", "EN7,
 # ---------------- serviços ----------------
 def SERV():
     return [
- ("amostragem", t("Amostragem","Sampling"), "amostragem.jpg",
+ ("amostragem", t("Amostragem","Sampling"), "trabalho/amostragem-pilha.jpg",
   t("Planos de amostragem segundo a metodologia ISO, do stockpile ao canal, ao aterro e às águas.",
     "ISO-based sampling plans, from stockpile to channel, dump and water sampling."),
   [t("A amostragem é a parte mais fundamental de qualquer esquema de ensaios. É também onde mais problemas surgem: uma amostragem ineficaz leva a amostras incorrectas, resultados enganadores e desperdício de tempo e dinheiro.",
@@ -36,7 +36,7 @@ def SERV():
      t("Determinação de humidade e granulometria (grossa e fina)","Moisture determination and particle size distribution (coarse and fine)"),
      t("Monitorização independente de amostragem e de carga/descarga","Third-party monitoring of sampling and load/discharge activities")]),
    (t("Tipos de amostragem","Sampling types"), [t("Stockpile","Stockpile"), t("Canal","Channel"), t("Aterro (dump)","Dump"), t("Águas","Water")])]),
- ("ensaios", t("Preparação e ensaios","Preparation and testing"), "preparacao.jpg",
+ ("ensaios", t("Preparação e ensaios","Preparation and testing"), "trabalho/coque-forno-2.jpg",
   t("Preparação de amostras e análises de carvão, coque e minérios segundo ISO, ASTM e JIS.",
     "Sample preparation and coal, coke and mineral analysis to ISO, ASTM and JIS standards."),
   [t("A preparação da amostra é responsável por grande parte da variância e do erro nos ensaios. Por isso usamos apenas as melhores e mais recentes metodologias internacionais e equipamento de referência, para manter a variância de preparação no mínimo.",
@@ -71,7 +71,7 @@ def SERV():
      t("Propriedades termoplásticas (plastómetro Gieseler)","Thermoplastic properties (Gieseler plastometer)"),
      t("Dilatação e contracção","Dilatation and contraction"),
      t("Optimização da qualidade do coque e estudos de mistura","Coke quality optimisation and blending studies")])]),
- ("avaliacao-dados", t("Avaliação técnica de dados","Technical data evaluation"), "dados.jpg",
+ ("avaliacao-dados", t("Avaliação técnica de dados","Technical data evaluation"), "trabalho/operador-dados.jpg",
   t("Relatórios e interpretação de resultados para decisões operacionais com confiança.",
     "Reporting and interpretation of results for confident operational decisions."),
   [t("A avaliação técnica dos dados é uma das partes mais críticas do processo de verificação e ensaio. Os nossos relatórios são adaptados às necessidades de cada cliente.",
@@ -107,7 +107,7 @@ def SERV():
      t("Recrutamento, formação e desenvolvimento de competências","Staff recruitment, training and competency development"),
      t("Auditorias e melhoria de desempenho","Laboratory audits and performance improvement"),
      t("Sistemas de gestão de informação laboratorial (LIMS)","Laboratory Information Management Systems (LIMS)")])]),
- ("beneficiacao", t("Beneficiação mineral","Mineral beneficiation"), "mina.jpg",
+ ("beneficiacao", t("Beneficiação mineral","Mineral beneficiation"), "trabalho/minerio.jpg",
   t("Ensaios laboratoriais e piloto para avaliar e optimizar o processamento de minérios.",
     "Laboratory and pilot-scale testwork to evaluate and optimise mineral processing."),
   [t("Apoiamos a caracterização mineral e os ensaios de beneficiação, à escala laboratorial e piloto, para avaliar e optimizar o processamento.",
@@ -144,6 +144,16 @@ def SERV():
      t("Pintura e lavagem de viaturas","Vehicle painting and washing")])]),
     ]
 
+def PHOTOS():
+    return {
+     "amostragem":[("trabalho/amostragem-pilha.jpg",t("Amostragem de pilha","Stockpile sampling")),("trabalho/amostra-espalhada.jpg",t("Homogeneização da amostra","Sample homogenisation")),("trabalho/equipa-mina.jpg",t("Equipa no terreno","Field team")),("trabalho/reuniao-mina.jpg",t("Briefing de segurança na mina","Safety briefing on site"))],
+     "ensaios":[("trabalho/coque-forno-1.jpg",t("Carbonização em forno de ensaio","Carbonisation in a test oven")),("trabalho/coque-incandescente.jpg",t("Coque incandescente","Glowing coke")),("trabalho/forno-chamas-1.jpg",t("Arranque do forno","Oven start-up")),("trabalho/coque-caixa-1.jpg",t("Coque após o ensaio","Coke after testing")),("trabalho/forno-ensaio.jpg",t("Forno de ensaio","Test furnace")),("trabalho/plataforma-forno.jpg",t("Descarga do forno","Oven discharge")),("trabalho/coque-caixa-2.jpg",t("Avaliação do coque","Coke evaluation")),("trabalho/forno-chamas-2.jpg",t("Forno em operação","Oven in operation"))],
+     "avaliacao-dados":[("trabalho/operador-dados.jpg",t("Registo e controlo de dados","Data capture and control")),("trabalho/tecnico.jpg",t("Técnico da Rovumo","Rovumo technician"))],
+     "beneficiacao":[("trabalho/minerio.jpg",t("Amostra de minério","Ore sample")),("trabalho/amostra-manica.jpg",t("Amostra CB-01, Manica","Sample CB-01, Manica"))],
+     "gestao-laboratorio":[("trabalho/formacao.jpg",t("Formação da equipa","Team training")),("equipa/equipa-laboratorio.jpg",t("Equipa do laboratório","Laboratory team"))],
+     "equipamentos":[("trabalho/forno-ensaio.jpg",t("Forno de ensaio","Test furnace")),("trabalho/lavagem-viatura.jpg",t("Lavagem de viaturas","Vehicle washing"))],
+    }
+
 def PAGES():
     return [("index.html",t("Início","Home")),("sobre-nos.html",t("Sobre nós","About us")),("servicos.html",t("Serviços","Services")),
             ("laboratorio-movel.html",t("Laboratório móvel","Mobile laboratory")),("galeria.html",t("Galeria","Gallery")),("contacto.html",t("Contacto","Contact"))]
@@ -151,7 +161,7 @@ def PAGES():
 CUR = ""  # ficheiro actual (para o seletor de idioma)
 
 def head(title, desc):
-    other = ("en/" if L == "pt" else "../") + CUR
+    other = "@@LANG:" + t("en","pt")
     return f'''<!DOCTYPE html>
 <html lang="{t("pt","en")}">
 <head>
@@ -169,7 +179,7 @@ def head(title, desc):
 '''
 
 def lang_switch():
-    other = ("en/" if L == "pt" else "../") + CUR
+    other = "@@LANG:" + t("en","pt")
     pt_cls = ' class="on"' if L == "pt" else ""
     en_cls = ' class="on"' if L == "en" else ""
     pt_href = "#" if L == "pt" else other
@@ -245,18 +255,44 @@ def CTA():
 </div></div></section>
 '''
 
+def depth():
+    return (1 if L == "en" else 0) + (0 if CUR == "index.html" else 1)
+
+def url(slug, lang):
+    """Endereço limpo (sem .html) da página `slug` no idioma `lang`, relativo à página actual."""
+    path = ("en/" if lang == "en" else "") + ("" if slug == "index" else slug + "/")
+    return ("../" * depth() + path) or "./"
+
 def write(name, html):
+    html = re.sub(r'href="([a-z0-9-]+)\.html', lambda m: 'href="' + url(m.group(1), L), html)
+    html = re.sub(r'@@LANG:(pt|en)', lambda m: url(CUR[:-5], m.group(1)), html)
     d = ROOT if L == "pt" else os.path.join(ROOT, "en")
+    if name != "index.html":
+        d = os.path.join(d, name[:-5])
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, name), "w", encoding="utf-8").write(html)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
 
 def svc_cards(skip=None):
     return "\n        ".join(
         f'<a href="{s[0]}.html" class="card"><img src="{R}img/{s[2]}" alt="" loading="lazy"><div class="in"><span class="num">{i+1:02d}</span><h3>{s[1]}</h3><p>{s[3]}</p><span class="more">{t("Saber mais","Learn more")} {ARROW}</span></div></a>'
         for i, s in enumerate(SERV()) if s[0] != skip)
 
+def photo_strip(slug):
+    ph = PHOTOS().get(slug)
+    if not ph: return ""
+    figs = "".join(f'<figure><img src="{R}img/{f}" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, c in ph)
+    return f'''<section class="block">
+    <div class="wrap">
+      <div class="center"><span class="label">{t("No terreno","In the field")}</span><h2>{t("O nosso trabalho, em fotografias","Our work, in pictures")}</h2></div>
+      <div class="strip n{min(len(ph),4)}">{figs}</div>
+    </div>
+  </section>
+'''
+
 def page(name):
-    global CUR; CUR = name
+    global CUR, R
+    CUR = name
+    R = "../" * depth()
 
 def build():
     QUOTE = t("Pedir proposta","Request a quote")
@@ -331,7 +367,7 @@ def build():
       <div class="team">
         <figure class="big"><img src="{R}img/equipa/equipa-laboratorio.jpg" alt="" loading="lazy"><figcaption>{t("A equipa no laboratório da operação","The team at the operation laboratory")}</figcaption></figure>
         <figure><img src="{R}img/equipa/reuniao-seguranca.jpg" alt="" loading="lazy"><figcaption>{t("Reunião de segurança antes do turno","Pre-shift safety meeting")}</figcaption></figure>
-        <figure><img src="{R}img/equipa/transporte.jpg" alt="" loading="lazy"><figcaption>{t("A caminho do local de trabalho","On the way to site")}</figcaption></figure>
+        <figure><img src="{R}img/trabalho/equipa-mina.jpg" alt="" loading="lazy"><figcaption>{t("A equipa no terreno","The team on site")}</figcaption></figure>
       </div>
     </div>
   </section>
@@ -378,7 +414,7 @@ def build():
       <div class="team">
         <figure class="big"><img src="{R}img/equipa/graduacao.jpg" alt="" loading="lazy"><figcaption>{t("Cerimónia de graduação com a comunidade","Graduation ceremony with the community")}</figcaption></figure>
         <figure><img src="{R}img/equipa/equipa-laboratorio.jpg" alt="" loading="lazy"><figcaption>{t("A equipa no laboratório","The laboratory team")}</figcaption></figure>
-        <figure><img src="{R}img/equipa/reuniao-seguranca.jpg" alt="" loading="lazy"><figcaption>{t("Segurança em primeiro lugar","Safety first")}</figcaption></figure>
+        <figure><img src="{R}img/trabalho/formacao.jpg" alt="" loading="lazy"><figcaption>{t("Formação da equipa","Team training")}</figcaption></figure>
       </div>
     </div>
   </section>
@@ -475,6 +511,7 @@ def build():
     </div>
   </section>
 
+  {photo_strip(slug)}
   <section class="block">
     <div class="wrap">
       <div class="sec-head"><div><span class="label">{t("Outros serviços","Other services")}</span><h2>{t("Veja também","See also")}</h2></div><a href="servicos.html" class="btn">{t("Todos os serviços","All services")} {ARROW}</a></div>
@@ -544,9 +581,19 @@ def build():
 
     # ---------------- GALERIA ----------------
     page("galeria.html")
-    C = {"Equipa":t("Equipa","Team"),"Mina":t("Mina","Mine"),"Laboratório":t("Laboratório","Laboratory"),"Dados":t("Dados","Data"),"Outros":t("Outros","Other"),"Perfil":t("Perfil da empresa","Company profile")}
+    C = {"Equipa":t("Equipa","Team"),"Carbonizacao":t("Carbonização","Carbonisation"),"Mina":t("Mina","Mine"),"Laboratório":t("Laboratório","Laboratory"),"Dados":t("Dados","Data"),"Outros":t("Outros","Other"),"Perfil":t("Perfil da empresa","Company profile")}
     GAL = [("equipa/equipa-laboratorio.jpg","Equipa",t("A equipa no laboratório","The laboratory team")),("equipa/graduacao.jpg","Equipa",t("Cerimónia de graduação","Graduation ceremony")),
            ("equipa/reuniao-seguranca.jpg","Equipa",t("Reunião de segurança","Safety meeting")),("equipa/transporte.jpg","Equipa",t("A caminho do local de trabalho","On the way to site")),
+           ("trabalho/equipa-mina.jpg","Equipa",t("A equipa no terreno","The team on site")),("trabalho/tecnico.jpg","Equipa",t("Técnico da Rovumo","Rovumo technician")),
+           ("trabalho/formacao.jpg","Equipa",t("Formação da equipa","Team training")),("trabalho/reuniao-mina.jpg","Equipa",t("Briefing de segurança na mina","Safety briefing on site")),
+           ("trabalho/coque-forno-1.jpg","Carbonizacao",t("Carbonização em forno de ensaio","Carbonisation in a test oven")),("trabalho/coque-forno-2.jpg","Carbonizacao",t("Coque no forno","Coke in the oven")),
+           ("trabalho/coque-incandescente.jpg","Carbonizacao",t("Coque incandescente","Glowing coke")),("trabalho/forno-chamas-1.jpg","Carbonizacao",t("Arranque do forno","Oven start-up")),
+           ("trabalho/forno-chamas-2.jpg","Carbonizacao",t("Forno em operação","Oven in operation")),("trabalho/plataforma-forno.jpg","Carbonizacao",t("Descarga do forno","Oven discharge")),
+           ("trabalho/coque-caixa-1.jpg","Carbonizacao",t("Coque após o ensaio","Coke after testing")),("trabalho/coque-caixa-2.jpg","Carbonizacao",t("Avaliação do coque","Coke evaluation")),
+           ("trabalho/forno-ensaio.jpg","Laboratório",t("Forno de ensaio","Test furnace")),("trabalho/operador-dados.jpg","Laboratório",t("Registo e controlo de dados","Data capture and control")),
+           ("trabalho/minerio.jpg","Laboratório",t("Amostra de minério","Ore sample")),("trabalho/amostra-manica.jpg","Laboratório",t("Amostra CB-01, Manica","Sample CB-01, Manica")),
+           ("trabalho/amostragem-pilha.jpg","Mina",t("Amostragem de pilha","Stockpile sampling")),("trabalho/amostra-espalhada.jpg","Mina",t("Homogeneização da amostra","Sample homogenisation")),
+           ("trabalho/lavagem-viatura.jpg","Outros",t("Lavagem de viaturas","Vehicle washing")),
            ("mina.jpg","Mina",t("Operação mineira","Mining operation")),("lab-analise.jpg","Laboratório",t("Análise laboratorial","Laboratory analysis")),("lab-ensaio.jpg","Laboratório",t("Preparação de amostras","Sample preparation")),
            ("amostragem.jpg","Mina",t("Amostragem no terreno","Field sampling")),("stockpile.jpg","Mina",t("Amostragem de stockpile","Stockpile sampling")),("preparacao.jpg","Laboratório",t("Preparação e ensaios","Preparation and testing")),
            ("lab-movel.jpg","Laboratório",t("Laboratório móvel","Mobile laboratory")),("dados.jpg","Dados",t("Avaliação técnica de dados","Technical data evaluation")),("logistica.jpg","Mina",t("Logística da mina ao porto","Pit-to-port logistics")),
